@@ -26,14 +26,17 @@ Review this document
 6. When that is complete, if the user specified it, kick off another subagent (wait for step 5 to be complete, do not do this in parallel) and have it use the check-against-design skill to ensure everything in the design is complete without gaps and that any differences are improvements identified since the design was done and will not cause issues. If the user did not request this then skip to stage 8 instead..
 7. Decide which of any findings from the check-against-design subagent have merit and implement mitigations or additions needed for them.
 8. Ensure the whole test suite passes, and that any touched files pass the linting, formatting and type checking (E.g. `./lfc.sh`)
-9. Give a summary to the user. And offer to the user to
-   a) move the input plan md doc into the done subfolder (under the docs/plans/ folder or another suitable place if a different precedent exists in the repo), and update its status and any links to/from it (use `git mv` if statged, or `mv` if not, do NOT try to write a new file and delete the old one)
-   b) offer also to create a short set of release notes (a short md document inside docs/release-notes/ or another suitable location if one exists already that has a paragraph or two on each feature or significant change made and how to see it in action or test it if relevant)
+9. Move the input plan md doc into the done subfolder (under the docs/plans/ folder or another suitable place if a different precedent exists in the repo), and update its status and any links to/from it (use `git mv` if statged, or `mv` if not, do NOT try to write a new file and delete the old one)
+10. Unless the user has asked you not to, create a short set of release notes (a short md document inside docs/release-notes/ or another suitable location if one exists already that has a paragraph or two on each feature or significant change made and how to see it in action or test it if relevant). Remember release notes are external facing docs (unlike plans)
+11. Give a summary to the user. And:
+   a) offer to create stand-alone outline documents (under the docs/plans/ folder or another suitable place if a different precedent exists in the repo) for each of the follow-ups
+   listed in the input plan doc that if it is to be filed as done, so that the follow-ups don't get 'lost'. Obviously only do this for follow-ups that are still relevant following
+   the implementation.
+   b) if the change implemented warrants it, offer to the user to use the bump-version skill (at the approprite versioning-change level for the implementation done)
 
 ## Obligations
 
 - you should always follow the instructions in AGENTS.md, and the implementation should follow the 'house style' of the codebase you are adding to unless otherwise agreed or otherwise explicitly stated in the design
-- docstrings should always be as required - refer to the docstrings skill if available
 - you must implement the complete scope of the design/plan unless you have or get explicit agreement from the user to defer aspects
 - unless there is a specific explicit reason not to, before triggering a review stage or handing back to the user:
   - run the whole test suite
@@ -41,3 +44,4 @@ Review this document
   - check to ensure that that you have implemented all aspects of the design/plan given
   - it is obviously bad form for a user to check these things when you hand back to them and for then find they are not done and green
 - never offer to commit, as per AGENTS.md git write ops are blocked
+- never nump the version unless the user asks you to as you don't know what else needs to be landed into each version outside the scope of this implementation
